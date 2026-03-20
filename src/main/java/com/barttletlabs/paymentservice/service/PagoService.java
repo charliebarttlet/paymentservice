@@ -20,6 +20,11 @@ public class PagoService {
         this.rabbitTemplate = rabbitTemplate;
     }
 
+    /**
+     * Procesa el pago simulando una pasarela bancaria.
+     * Dependiendo del resultado (aprobado o sin fondos), publica un evento de respuesta
+     * en RabbitMQ para continuar la Saga o detonar la compensación.
+     */
     public void procesarPago(PedidoEvent pedido) {
         Pago pago = new Pago();
         pago.setPedidoId(pedido.getId());
